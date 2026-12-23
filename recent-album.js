@@ -3,7 +3,7 @@
   if (!stage) return;
   const covers = Array.from(stage.querySelectorAll('.album-cover'));
   const count = covers.length;
-  if (count !== 5) return;
+  if (count < 5) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const english = document.documentElement.lang === 'en';
@@ -36,6 +36,7 @@
       cover.style.transform = `translate(-50%, -50%) translateX(${x}%) perspective(750px) rotateY(${yaw}deg) scale(${scale})`;
       cover.style.zIndex = String(1000 - Math.round(distance * 100));
       cover.style.opacity = String(edge * edge * (3 - 2 * edge));
+      cover.style.pointerEvents = edge > 0 ? "auto" : "none";
     });
   }
 
@@ -49,7 +50,9 @@
         : (paused ? '继续轮播' : '暂停轮播');
       cover.dataset.slot = String(slot);
       cover.tabIndex = active ? 0 : -1;
-      cover.setAttribute('aria-label', cover.dataset.photoLabel + ' · ' + (active ? toggle : actions[slot + 2]));
+      const visible = Math.abs(slot) <= 2;
+      cover.setAttribute('aria-hidden', String(!visible));
+      cover.setAttribute('aria-label', cover.dataset.photoLabel + (active ? ' · ' + toggle : (visible ? ' · ' + actions[slot + 2] : '')));
       if (hadFocus && active && document.activeElement !== cover) cover.focus({preventScroll: true});
     });
   }

@@ -5,7 +5,13 @@
   background: #fff;
   overflow: hidden;
 }
-html[lang="en"] #news .section-kicker { display: block; }
+html[lang="en"] .supplementary-grid .section-kicker { display: block; }
+.supplementary-grid > .compact-section {
+  display: flex;
+  flex-direction: column;
+}
+.supplementary-grid .supplementary-card { flex: 1; }
+.album-cover[data-slot="-3"], .album-cover[data-slot="3"] { opacity: 0; pointer-events: none; }
 
 .album-stage {
   position: relative;
